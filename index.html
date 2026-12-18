@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050d16">
+<title>QARAOUT — Арқа-07</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></symbol>
+ <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 5 0 0 1 16 0v2"/></symbol>
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M3 8h18v13H3zM8 8V4h8v4M3 13h18M10 12h4v3h-4z"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="15" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 16h8"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v7M12 6v2"/></symbol>
+ <symbol id="coin" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7zM14 7l-4 10"/></symbol>
+ <symbol id="radio" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-15v20m4-16v12m4-9v6m4-5v4"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-7 7 7-7 7"/></symbol>
+ <symbol id="battery" viewBox="0 0 24 24"><path d="M2 6h17v12H2zM22 10v4M6 9v6m4-6v6m4-6v6"/></symbol>
+ <symbol id="flash" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+</svg>
+
+<main id="menu">
+ <div class="backdrop" style="background-image:url('./station.png')" aria-hidden="true">
+  <canvas id="atmosphere" width="1254" height="706"></canvas>
+ </div>
+ <div class="brand"><img src="./mark.svg" alt=""><b data-label="station"></b><i></i><span data-label="complex"></span></div>
+ <form id="setup" autocomplete="off">
+  <h1>QARAOUT</h1>
+  <div class="tag"><b></b><span data-label="tagline"></span></div>
+  <label for="player" data-label="name"></label>
+  <div class="field"><svg><use href="#user"/></svg><input id="player" maxlength="18" required spellcheck="false"></div>
+  <label id="modeHeading" data-label="difficulty"></label>
+  <div id="modes" role="group" aria-labelledby="modeHeading">
+   <button type="button" data-mode="0"><b></b><span></span></button>
+   <button type="button" data-mode="1"><b></b><span></span></button>
+   <button type="button" data-mode="2"><b></b><span></span></button>
+  </div>
+  <div id="modeInfo"></div>
+  <button id="start" class="primary"><svg><use href="#play"/></svg><span></span></button>
+  <button id="choose" type="button" hidden data-label="choose"></button>
+ </form>
+ <footer>
+  <button id="helpBtn"><svg><use href="#help"/></svg><span data-label="controls"></span></button>
+  <button id="shopBtn"><svg><use href="#bag"/></svg><span data-label="shop"></span><span class="coins"><svg><use href="#coin"/></svg><span id="balance">0</span></span></button>
+  <button id="aboutBtn"><svg><use href="#info"/></svg><span data-label="about"></span></button>
+  <small>QARAOUT &nbsp; / &nbsp; V.1.2</small>
+ </footer>
+</main>
+
+<main id="game" hidden>
+ <canvas id="world"></canvas>
+ <div id="objective" class="plate">
+  <div id="sector"></div>
+  <strong id="task"></strong> <span id="count"></span>
+ </div>
+ <button id="radar"><canvas id="map"></canvas><span>M</span></button>
+ <div id="legend" hidden>
+  <b data-label="mapTitle"></b>
+  <div>▲ <span data-label="you"></span> &nbsp; <em>● <span data-label="target"></span></em> &nbsp; <i>● <span data-label="drone"></span></i> &nbsp; <u>■ <span data-label="exit"></span></u></div>
+  <small>M / Esc · <span data-label="close"></span></small>
+ </div>
+ <div id="danger" hidden></div>
+ <div id="message" role="status" hidden></div>
+ <button id="action" hidden></button>
+ <div id="stats" class="plate">
+  <div><svg><use href="#battery"/></svg><div class="meter"><i id="power"></i></div><span id="percent"></span></div>
+  <div><svg><use href="#flash"/></svg><div class="meter"><i id="energy"></i></div><span id="run"></span></div>
+ </div>
+ <div id="tools" class="plate">
+  <button data-key="KeyF"><kbd>F</kbd><span id="lamp" data-label="lamp"></span></button>
+  <button data-key="KeyQ"><kbd>Q</kbd><span data-label="lure"></span><b id="lures"></b></button>
+  <button data-key="KeyB"><kbd>B</kbd><span data-label="power"></span><b id="cells"></b></button>
+ </div>
+ <div id="touch"><div id="stick"><div></div></div><button id="sprint" data-label="run"></button></div>
+</main>
+<div id="bar">
+ <div class="lang-picker">
+  <svg aria-hidden="true"><use href="#globe"/></svg>
+  <select id="language">
+   <option lang="kk" value="kk">Қазақша</option>
+   <option lang="ru" value="ru">Русский</option>
+   <option lang="en" value="en">English</option>
+  </select>
+  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg>
+ </div>
+ <button id="audio"><svg><use href="#sound"/></svg></button>
+ <button id="screen"><svg><use href="#full"/></svg></button>
+ <button id="hold" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<div id="veil" hidden><section id="box" role="dialog" aria-modal="true" tabindex="-1"></section></div>
+</body>
+</html>
